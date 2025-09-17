@@ -1,0 +1,30 @@
+paths:
+  input_pdf: "/root/Clear_Pdf/pdf_files/input.pdf"
+  output_dir: "/root/Clear_Pdf/pdf_files/clear"
+  reference_folder: "/root/Clear_Pdf/app/reference_samples"
+
+pdf:
+  dpi: 600
+  max_drawings_threshold: 9800
+
+model:
+  type: "MiniCPM"             # Можно позже менять на другую модель
+  pretrained_name: "openbmb/MiniCPM-V-4_5"
+  device: "cuda"               # или "cpu"
+  dtype: "bfloat16"
+  temperature: 0.1             # для генерации классификации
+  similarity_threshold: 0.8    # порог для эталонных страниц
+
+rules:
+  allow_spec_after_ignore: false
+  spec_only_after_drawing: true
+
+logging:
+  level: "INFO"
+  log_to_file: true
+  log_file: "/root/Clear_Pdf/logs/pdf_cleaner.log"
+
+export:
+  return_pages: true
+  keep_empty_pages: false
+
